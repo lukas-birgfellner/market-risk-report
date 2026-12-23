@@ -15,7 +15,7 @@
 .wide-left { grid-template-columns: 1.45fr 1fr; }
 @media (max-width: 1050px) { .wide-left { grid-template-columns: 1fr; } }
 
-.share { display: grid; grid-template-columns: 166px 1fr 92px; gap: 4px 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.share { display: grid; grid-template-columns: 178px 1fr 88px; gap: 4px 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .share:last-child { border-bottom: 0; }
 .share .bars { display: grid; gap: 2px; }
 .share .bars i { display: block; height: 8px; border-radius: 0 4px 4px 0; min-width: 2px; }

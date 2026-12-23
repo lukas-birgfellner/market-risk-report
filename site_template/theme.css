@@ -207,7 +207,7 @@ details.table > summary { cursor: pointer; color: var(--brand); font-weight: 600
 
 /* Slider whose bar grows from zero; --z and --v are the positions of zero and of the value (0 to 1) */
 input[type=range].bar { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; margin: 0; cursor: pointer; --a: min(var(--z), var(--v)); --b: max(var(--z), var(--v));
-  background: linear-gradient(var(--line-strong), var(--line-strong)) no-repeat calc(var(--z) * (100% - 18px) + 9px) 50% / 1.5px 16px; }
+  background: linear-gradient(var(--line-strong), var(--line-strong)) no-repeat calc(var(--z) * (100% - 18px) + 9px) 50% / var(--tick, 1.5px) 16px; }
 input[type=range].bar::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--line) calc(var(--a) * (100% - 18px) + 9px), var(--brand) 0 calc(var(--b) * (100% - 18px) + 9px), var(--line) 0); }
 input[type=range].bar::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--line) calc(var(--a) * (100% - 18px) + 9px), var(--brand) 0 calc(var(--b) * (100% - 18px) + 9px), var(--line) 0); }
 input[type=range].bar::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--surface); border: 3px solid var(--brand); }
