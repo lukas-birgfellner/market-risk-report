@@ -34,7 +34,7 @@
     return node;
   }
   function table(target, head, rows, numeric = []) {
-    const cell = (tag, c, i) => h(tag, { class: numeric.includes(i) ? "num" : null }, c);
+    const cell = (tag, c, i) => h(tag, { class: numeric.includes(i) ? "num" : null, "data-label": tag === "td" ? head[i] : null }, c);
     target.replaceChildren(
       h("thead", {}, h("tr", {}, head.map((c, i) => cell("th", c, i)))),
       h("tbody", {}, rows.map((row) => h("tr", { class: row.class || null }, (row.cells || row).map((c, i) => cell("td", c, i))))));
@@ -223,7 +223,7 @@
   addEventListener("resize", () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(drawBacktest); });
 
   const pValue = (p) => (p < 0.001 ? (en ? "<0.001" : "<0,001") : number(p, 3));
-  table($("models"), [t("Modell", "Model"), t("Überschreitungen", "Exceptions"), t("erwartet", "expected"), "Kupiec p", "Christoffersen p", t("Verlust ÷ VaR an diesen Tagen", "Loss ÷ VaR on these days"), t("Basler Ampel, 250 Tage", "Basel traffic light, 250 days"), t("Ergebnis", "Result")],
+  table($("models"), [t("Modell", "Model"), t("Überschreitungen", "Exceptions"), t("Erwartet", "Expected"), "Kupiec p", "Christoffersen p", t("Verlust ÷ VaR an diesen Tagen", "Loss ÷ VaR on these days"), t("Basler Ampel, 250 Tage", "Basel traffic light, 250 days"), t("Ergebnis", "Result")],
     B.models.map((x) => ({ class: x.id === R.model ? "chosen" : null, cells: [name(x) + (x.id === R.model ? t(" (im Bericht verwendet)", " (used in this report)") : ""), number(x.exceptions), number(x.expected),
       pValue(x.p_coverage), pValue(x.p_independence), number(x.excess, 2), badge(x.zone, `${x.last_250} · ${STATUS[x.zone]}`), badge(x.passed ? "green" : "red", x.passed ? t("bestanden", "passed") : t("durchgefallen", "failed"))] })), [1, 2, 3, 4, 5]);
   const SF = B.shortfall;
