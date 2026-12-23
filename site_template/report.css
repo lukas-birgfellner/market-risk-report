@@ -1,0 +1,62 @@
+/* Layout of the risk report, on top of theme.css */
+.tile .value small { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+.summary { margin: 0; padding-left: 20px; }
+.summary li { margin: 0 0 7px; max-width: 105ch; }
+#stale { margin-bottom: 18px; }
+
+.meter { height: 8px; border-radius: 999px; background: var(--brand-soft); position: relative; min-width: 120px; overflow: hidden; }
+.meter i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--ok); }
+.meter.amber { background: var(--cond-bg); } .meter.amber i { background: #d99a00; }
+.meter.red { background: var(--ex-bg); } .meter.red i { background: var(--loss); }
+.meter.green { background: var(--ok-bg); }
+#limits td { vertical-align: middle; }
+#limits td:nth-child(4) { width: 20%; }
+#limits .meter { min-width: 70px; }
+.wide-left { grid-template-columns: 1.45fr 1fr; }
+@media (max-width: 1050px) { .wide-left { grid-template-columns: 1fr; } }
+
+.share { display: grid; grid-template-columns: 166px 1fr 92px; gap: 4px 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.share:last-child { border-bottom: 0; }
+.share .bars { display: grid; gap: 2px; }
+.share .bars i { display: block; height: 8px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.share .nums { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); }
+.share .nums b { color: var(--text); font-weight: 700; }
+
+#stress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 36px; align-items: start; }
+@media (max-width: 1050px) { #stress { grid-template-columns: 1fr; } }
+.sgroup { font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 6px 0 2px; }
+.srow { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-items: baseline; padding: 6px 8px; margin: 0 -8px; font-size: 14px; border-radius: 8px; }
+.srow:hover, .srow:focus-visible { background: var(--info-bg); }
+.srow small { display: block; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.srow .bar { position: relative; height: 12px; grid-column: 1 / -1; }
+.srow .bar::before { content: ""; position: absolute; top: -2px; bottom: -2px; left: var(--zero); width: 1px; background: var(--line-strong); }
+.srow .bar i { position: absolute; top: 1px; bottom: 1px; }
+.srow .bar i.loss { background: var(--loss); border-radius: 4px 0 0 4px; }
+.srow .bar i.gain { background: var(--gain); border-radius: 0 4px 4px 0; }
+.srow .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+#reverse { margin: 14px 0 0; }
+
+#backtest:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 8px; }
+#hits, #jumps { max-height: 320px; overflow: auto; margin-top: 8px; }
+#models tr.chosen td { background: var(--info-bg); }
+
+.sim { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; margin-top: 16px; }
+.slider { display: grid; grid-template-columns: minmax(140px, 1fr) 1.4fr 84px; gap: 12px; align-items: center; padding: 6px 0; font-size: 14px; }
+.slider output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.simout { background: var(--page); border-radius: 14px; padding: 20px; align-self: start; }
+#insight { margin: 18px 0 0; }
+.simout .big { font-size: 34px; font-weight: 700; line-height: 1.1; margin: 4px 0; }
+.simout dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; margin: 16px 0 0; font-size: 14px; }
+.simout dt { color: var(--muted); } .simout dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.checks { list-style: none; margin: 0; padding: 0; }
+.checks li { display: flex; gap: 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.checks li:last-child { border-bottom: 0; }
+.checks .st { min-width: 74px; justify-content: center; }
+
+@media (max-width: 900px) { .sim { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 560px) {
+  .share { grid-template-columns: 1fr 84px; } .share .bars { grid-column: 1 / -1; grid-row: 2; }
+  .slider { grid-template-columns: 1fr 84px; } .slider input { grid-column: 1 / -1; grid-row: 2; }
+  .seg { flex-wrap: wrap; border-radius: 14px; }
+}

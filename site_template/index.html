@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marktrisiko-Bericht · Lukas Birgfellner</title>
+<meta name="title-en" content="Market risk report · Lukas Birgfellner">
+<meta name="description" content="Täglicher Marktrisiko-Bericht mit echten EZB-Daten: Value at Risk, Expected Shortfall, Modellprüfung, Stresstests und Limits.">
+<script src="i18n.js"></script>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brandmark" href="/"><span class="dot">LB</span>Lukas Birgfellner</a>
+    <nav class="nav" aria-label="Projekte" data-label-en="Projects">
+      <a href="/market-risk-report/" aria-current="page" data-en="Risk report">Risikobericht</a>
+      <a href="/options-lab/" data-en="Options lab">Optionen-Werkstatt</a>
+      <a href="/backtest-validation/" data-en="Strategy validation">Strategieprüfung</a>
+      <a href="/sustainable-finance/">Sustainable Finance</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-in">
+    <div class="eyebrow" data-en="Market risk report · sample portfolio of €100 million">Marktrisiko-Bericht · Musterportfolio mit 100 Mio. €</div>
+    <h1 data-en="How much can this portfolio lose tomorrow?">Wie viel kann dieses Portfolio morgen verlieren?</h1>
+    <p data-en="Every business day the report downloads interest rates and exchange rates from the European Central Bank, checks the data, calculates the risk and compares it with the limits. If a data check fails, no new report is published.">Jeden Werktag lädt der Bericht Zinsen und Wechselkurse der Europäischen Zentralbank, prüft die Daten, berechnet das Risiko und vergleicht es mit den Limits. Fällt eine Datenprüfung durch, erscheint kein neuer Bericht.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+<main>
+  <div id="stale" class="warn-box" hidden></div>
+  <section class="tiles" id="tiles" aria-label="Kennzahlen" data-label-en="Key figures"></section>
+
+  <section class="card">
+    <h2 data-en="Summary">Kurzfassung</h2>
+    <ul class="summary" id="commentary"></ul>
+  </section>
+
+  <div class="grid2 wide-left">
+  <section class="card">
+    <h2>Limits</h2>
+    <p class="sub" data-en="Amber from 80% of the limit, red above 100%. A red limit has to be escalated.">Gelb ab 80 % des Limits, rot über 100 %. Ein rotes Limit muss gemeldet werden.</p>
+    <div class="tablewrap"><table id="limits"></table></div>
+  </section>
+    <section class="card">
+      <h2 data-en="Where the risk comes from">Woher das Risiko kommt</h2>
+      <p class="sub" data-en="Share of each position in the portfolio value and in the expected shortfall. Long bonds need little money but carry much of the risk.">Anteil jeder Position am Portfoliowert und am Expected Shortfall. Lange Anleihen binden wenig Geld, tragen aber viel vom Risiko.</p>
+      <div class="legend"><span><i class="box" style="background:var(--quiet)"></i><b data-en="Value" style="font-weight:500">Wert</b></span><span><i class="box" style="background:var(--brand)"></i><b data-en="Risk" style="font-weight:500">Risiko</b></span></div>
+      <div id="shares"></div>
+      <p class="hint" id="diversification"></p>
+    </section>
+  </div>
+
+  <section class="card">
+      <h2 data-en="Stress tests">Stresstests</h2>
+      <p class="sub" data-en="What today's portfolio would gain or lose if a past crisis or a defined shock hit all at once.">Was das heutige Portfolio gewinnt oder verliert, wenn eine frühere Krise oder ein festgelegter Schock auf einen Schlag eintritt.</p>
+      <div id="stress"></div>
+      <p class="note-box" id="reverse"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-en="Does the model hold?">Hält das Modell?</h2>
+    <p class="sub" data-en="For every day since 2006 the model forecasts the VaR, using only data known the day before. At a 99% level the loss may be larger on about one day in a hundred. Red dots mark those days.">Für jeden Tag seit 2006 sagt das Modell den VaR voraus, nur mit den Daten vom Vortag. Beim Niveau 99 % darf der Verlust an etwa einem von hundert Tagen größer sein. Rote Punkte zeigen diese Tage.</p>
+    <div class="filters">
+      <span class="lbl" data-en="Period">Zeitraum</span><div class="seg" id="range" role="group" aria-label="Zeitraum" data-label-en="Period"></div>
+      <span class="lbl" data-en="Model">Modell</span><div class="seg" id="model" role="group" aria-label="Modell" data-label-en="Model"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--q4)"></i><b data-en="Daily profit or loss" style="font-weight:500">Tagesgewinn oder -verlust</b></span>
+      <span><i style="background:var(--series-2)"></i><b data-en="VaR forecast, 99%" style="font-weight:500">VaR-Prognose, 99 %</b></span>
+      <span><i class="dot" style="background:var(--loss)"></i><b data-en="Loss larger than forecast" style="font-weight:500">Verlust größer als Prognose</b></span>
+    </div>
+    <div class="chart" id="backtest" tabindex="0" role="img"></div>
+    <p class="hint" id="backtest-note"></p>
+    <details class="table"><summary data-en="Show these days as a table">Diese Tage als Tabelle zeigen</summary><div class="tablewrap" id="hits"></div></details>
+    <h3 data-en="Three models compared">Drei Modelle im Vergleich</h3>
+    <div class="tablewrap"><table id="models"></table></div>
+    <p id="shortfall"></p>
+    <p id="since"></p>
+    <p class="hint" data-en="Two tests: Kupiec checks whether the number of exceptions is right, Christoffersen whether they come in clusters. A p-value below 0.05 means the model fails.">Zwei Tests: Kupiec prüft, ob die Zahl der Überschreitungen stimmt, Christoffersen, ob sie gehäuft auftreten. Ein p-Wert unter 0,05 heißt durchgefallen.</p>
+  </section>
+
+  <section class="card" id="try">
+    <h2 data-en="Try it yourself">Selbst ausprobieren</h2>
+    <p class="sub" data-en="Move the sliders and see how the risk changes. Negative amounts are debts, for example a loan in Swiss francs.">Verschiebe die Regler und sieh, wie sich das Risiko ändert. Negative Beträge sind Schulden, zum Beispiel ein Kredit in Schweizer Franken.</p>
+    <div class="row" id="presets"></div>
+    <div class="sim">
+      <div id="sliders"></div>
+      <div class="simout" id="simout" aria-live="polite"></div>
+    </div>
+    <p class="note-box" id="insight" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2 data-en="Data checks">Datenprüfung</h2>
+    <p class="sub" data-en="These checks run before any figure is calculated. Suspicious values are reported, never silently deleted: the franc shock of 2015 was real.">Diese Prüfungen laufen, bevor eine Zahl berechnet wird. Auffällige Werte werden gemeldet und nie still gelöscht: Der Frankenschock 2015 war echt.</p>
+    <ul class="checks" id="checks"></ul>
+    <details class="table"><summary data-en="Largest jumps since 2004">Größte Sprünge seit 2004</summary><div class="tablewrap" id="jumps"></div></details>
+  </section>
+
+  <section class="card">
+    <h2 data-en="Method and limits">Methode und Grenzen</h2>
+    <ul class="summary">
+      <li data-en="<b>Positions:</b> zero-coupon bonds at constant maturity, fully revalued with the ECB's AAA spot rates, and currency balances. Interest income is not included."><b>Positionen:</b> Nullkuponanleihen mit konstanter Laufzeit, voll neu bewertet mit den AAA-Zinssätzen der EZB, dazu Fremdwährungsguthaben. Zinserträge sind nicht enthalten.</li>
+      <li data-en="<b>VaR:</b> filtered historical simulation. The last 500 daily results are rescaled to today's volatility (EWMA, factor 0.94)."><b>VaR:</b> gefilterte historische Simulation. Die letzten 500 Tagesergebnisse werden auf die heutige Schwankung umgerechnet (EWMA, Faktor 0,94).</li>
+      <li><span data-en="<b>Known weakness:</b> the chosen model passes both tests but leans low. In practice this calls for an add-on."><b>Bekannte Schwäche:</b> Das gewählte Modell besteht beide Tests, schätzt aber eher zu niedrig. In der Praxis gehört dafür ein Aufschlag dazu.</span> <span id="weak"></span></li>
+      <li data-en="<b>Not covered:</b> equities, credit risk, liquidity and holding periods longer than one day."><b>Nicht abgedeckt:</b> Aktien, Kreditrisiko, Liquidität und Haltedauern über einen Tag.</li>
+    </ul>
+    <p class="row"><a class="btn small" href="https://github.com/lukas-birgfellner/market-risk-report" data-en="Code and tests on GitHub">Code und Tests auf GitHub</a> <a class="btn small" href="https://github.com/lukas-birgfellner/market-risk-report/blob/main/docs/MODEL_VALIDATION.md" data-en="Model validation report">Bericht zur Modellprüfung</a> <a class="btn small" href="report.json" data-en="Figures as JSON">Zahlen als JSON</a> <a class="btn small" href="market_data.csv" data-en="Market data as CSV">Marktdaten als CSV</a></p>
+  </section>
+</main>
+<footer class="sitefoot">
+  <p data-en="Source of the market data: European Central Bank, ECB Data Portal, available there free of charge. All risk figures are own calculations. Portfolio and limits are fictitious. Not investment advice.">Quelle der Marktdaten: Europäische Zentralbank, ECB Data Portal, dort kostenlos verfügbar. Alle Risikozahlen sind eigene Berechnungen. Portfolio und Limits sind erfunden. Keine Anlageberatung.</p>
+  <p data-en="Built with AI support (Claude Code). Every formula is covered by tests.">Mit KI-Unterstützung gebaut (Claude Code). Jede Formel ist durch Tests abgesichert.</p>
+</footer>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script src="risk.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

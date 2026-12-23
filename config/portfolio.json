@@ -1,0 +1,40 @@
+{
+  "note": "Fictional portfolio and fictional limits. Values in euro.",
+  "positions": [
+    {"id": "2Y",  "value": 25000000, "de": "Staatsanleihe 2 Jahre",   "en": "Government bond 2 years"},
+    {"id": "5Y",  "value": 25000000, "de": "Staatsanleihe 5 Jahre",   "en": "Government bond 5 years"},
+    {"id": "10Y", "value": 20000000, "de": "Staatsanleihe 10 Jahre",  "en": "Government bond 10 years"},
+    {"id": "30Y", "value": 5000000,  "de": "Staatsanleihe 30 Jahre",  "en": "Government bond 30 years"},
+    {"id": "USD", "value": 12000000, "de": "US-Dollar",               "en": "US dollar"},
+    {"id": "CHF", "value": 6000000,  "de": "Schweizer Franken",       "en": "Swiss franc"},
+    {"id": "GBP", "value": 4000000,  "de": "Britisches Pfund",        "en": "Pound sterling"},
+    {"id": "JPY", "value": 3000000,  "de": "Japanischer Yen",         "en": "Japanese yen"}
+  ],
+  "headline_model": "filtered",
+  "model_chosen": "2026-12-21",
+  "var_alpha": 0.99,
+  "es_alpha": 0.975,
+  "reverse_stress_loss": 0.10,
+  "limits": [
+    {"metric": "var",          "limit": 750000,   "de": "Value at Risk, 99 %, 1 Tag",             "en": "Value at Risk, 99%, 1 day"},
+    {"metric": "es",           "limit": 900000,   "de": "Expected Shortfall, 97,5 %, 1 Tag",      "en": "Expected Shortfall, 97.5%, 1 day"},
+    {"metric": "dv01",         "limit": 60000,    "de": "Zinsrisiko je Basispunkt (DV01)",        "en": "Interest rate risk per basis point (DV01)"},
+    {"metric": "fx_total",     "limit": 35000000, "de": "Fremdwährungen gesamt",                  "en": "Foreign currencies, total"},
+    {"metric": "fx_largest",   "limit": 20000000, "de": "Größte einzelne Fremdwährung",           "en": "Largest single currency"},
+    {"metric": "stress_worst", "limit": 12000000, "de": "Verlust im schlimmsten Stressszenario",  "en": "Loss in the worst stress scenario"}
+  ],
+  "scenarios": [
+    {"id": "lehman",   "start": "2008-09-12", "end": "2008-10-27", "de": "Lehman-Pleite 2008",            "en": "Lehman collapse 2008"},
+    {"id": "snb",      "start": "2015-01-14", "end": "2015-01-16", "de": "Frankenschock Jänner 2015",     "en": "Swiss franc shock January 2015"},
+    {"id": "bund",     "start": "2015-04-20", "end": "2015-06-10", "de": "Bund-Ausverkauf 2015",          "en": "Bund sell-off 2015"},
+    {"id": "covid",    "start": "2020-03-09", "end": "2020-03-18", "de": "Corona-Schock März 2020",       "en": "Covid shock March 2020"},
+    {"id": "hikes",    "start": "2021-12-31", "end": "2022-10-21", "de": "Zinswende 2022",                "en": "Rate hikes 2022"},
+    {"id": "fiscal",   "start": "2025-03-04", "end": "2025-03-14", "de": "Deutsches Schuldenpaket 2025",  "en": "German fiscal package 2025"},
+    {"id": "up200",    "de": "Alle Zinsen +200 Basispunkte", "en": "All yields +200 basis points", "moves": {"2Y": 2, "5Y": 2, "10Y": 2, "30Y": 2}},
+    {"id": "down200",  "de": "Alle Zinsen −200 Basispunkte", "en": "All yields −200 basis points", "moves": {"2Y": -2, "5Y": -2, "10Y": -2, "30Y": -2}},
+    {"id": "steeper",  "de": "Zinskurve wird steiler",       "en": "Yield curve steepens",         "moves": {"2Y": -0.5, "5Y": 0, "10Y": 0.5, "30Y": 1}},
+    {"id": "flatter",  "de": "Zinskurve wird flacher",       "en": "Yield curve flattens",         "moves": {"2Y": 1, "5Y": 0.5, "10Y": 0, "30Y": -0.5}},
+    {"id": "fx10",     "de": "Alle Fremdwährungen −10 %",    "en": "All foreign currencies −10%",  "moves": {"USD": -0.1, "CHF": -0.1, "GBP": -0.1, "JPY": -0.1}},
+    {"id": "combined", "de": "Zinsen +100 Basispunkte und Fremdwährungen −10 %", "en": "Yields +100 basis points and currencies −10%", "moves": {"2Y": 1, "5Y": 1, "10Y": 1, "30Y": 1, "USD": -0.1, "CHF": -0.1, "GBP": -0.1, "JPY": -0.1}}
+  ]
+}
